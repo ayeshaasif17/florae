@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+/* =========================================================
+   FLORÉA — GLOBAL DESIGN SYSTEM
+   Premium Botanical / Cinematic / Glassmorphism
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+  /* Core Colors */
+  --florae-navy: #0e1433;
+  --florae-deep-navy: #090d25;
+  --florae-violet: #171735;
+
+  --florae-lavender: #c99bc7;
+  --florae-soft-lavender: #e8c4e5;
+  --florae-pink: #f0c9e9;
+  --florae-blush: #f4ddf2;
+
+  --florae-white: #faf8fb;
+  --florae-muted: #c9c4d2;
+  --florae-dark-text: #151426;
+
+  /* Glass */
+  --glass-light: rgba(255, 255, 255, 0.12);
+  --glass-medium: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+
+  /* Shadows */
+  --shadow-soft: 0 20px 60px rgba(10, 12, 35, 0.18);
+  --shadow-deep: 0 30px 90px rgba(5, 8, 30, 0.35);
+
+  /* Radius */
+  --radius-large: 32px;
+  --radius-medium: 24px;
+  --radius-small: 16px;
+}
+
+/* ---------------------------------------------------------
+   BASE
+   --------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--florae-deep-navy);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(213, 170, 208, 0.65),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 88% 22%,
+      rgba(235, 205, 226, 0.72),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 52% 85%,
+      rgba(194, 169, 202, 0.38),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #f3edf1 0%,
+      #e8dce8 38%,
+      #d8c8d9 68%,
+      #c7b4ca 100%
+    );
+
+  color: var(--florae-dark-text);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* ---------------------------------------------------------
+   SELECTION
+   --------------------------------------------------------- */
+
+::selection {
+  background: var(--florae-soft-lavender);
+  color: var(--florae-deep-navy);
+}
+
+/* ---------------------------------------------------------
+   IMAGES
+   --------------------------------------------------------- */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   LINKS
+   --------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   BUTTON RESET
+   --------------------------------------------------------- */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   PREMIUM GLASS
+   --------------------------------------------------------- */
+
+.florae-glass {
+  background: var(--glass-medium);
+
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------------------------------------------------------
+   STRONG GLASS
+   --------------------------------------------------------- */
+
+.florae-glass-strong {
+  background: rgba(255, 255, 255, 0.14);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+
+  box-shadow: var(--shadow-deep);
+}
+
+/* ---------------------------------------------------------
+   LAVENDER GRADIENT
+   --------------------------------------------------------- */
+
+.florae-gradient {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(240, 201, 233, 0.95),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(201, 155, 199, 0.75),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #c99bc7 0%,
+      #e8c4e5 42%,
+      #171735 100%
+    );
+}
+
+/* ---------------------------------------------------------
+   CINEMATIC DARK GRADIENT
+   --------------------------------------------------------- */
+
+.florae-dark-gradient {
+  background:
+    radial-gradient(
+      circle at 70% 20%,
+      rgba(201, 155, 199, 0.18),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(232, 196, 229, 0.1),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #090d25 0%,
+      #0e1433 50%,
+      #171735 100%
+    );
+}
+
+/* ---------------------------------------------------------
+   SOFT BOTANICAL GLOW
+   --------------------------------------------------------- */
+
+.florae-glow {
+  position: relative;
+}
+
+.florae-glow::before {
+  content: "";
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  border-radius: 999px;
+
+  background: rgba(232, 196, 229, 0.18);
+
+  filter: blur(80px);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+/* ---------------------------------------------------------
+   PREMIUM CARD
+   --------------------------------------------------------- */
+
+.florae-card {
+  border-radius: var(--radius-medium);
+
+  background: rgba(255, 255, 255, 0.07);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 500ms ease;
+}
+
+.florae-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(255, 255, 255, 0.24);
+
+  box-shadow: var(--shadow-deep);
+}
+
+/* ---------------------------------------------------------
+   PREMIUM TEXT
+   --------------------------------------------------------- */
+
+.florae-gradient-text {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f0c9e9 45%,
+      #c99bc7 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+/* ---------------------------------------------------------
+   EYEBROW / SMALL LABEL
+   --------------------------------------------------------- */
+
+.florae-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: var(--florae-soft-lavender);
+
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  backdrop-filter: blur(16px);
+}
+
+/* ---------------------------------------------------------
+   DECORATIVE ORB
+   --------------------------------------------------------- */
+
+.florae-orb {
+  position: absolute;
+
+  border-radius: 999px;
+
+  pointer-events: none;
+
+  filter: blur(1px);
+
+  opacity: 0.65;
+
+  animation: floraeFloat 8s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------
+   FLOATING ANIMATION
+   --------------------------------------------------------- */
+
+@keyframes floraeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+/* ---------------------------------------------------------
+   SLOW ROTATION
+   --------------------------------------------------------- */
+
+.florae-slow-rotate {
+  animation: floraeRotate 20s linear infinite;
+}
+
+@keyframes floraeRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   CUSTOM SCROLLBAR
+   --------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--florae-deep-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 155, 199, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 196, 229, 0.7);
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-large: 24px;
+    --radius-medium: 20px;
+    --radius-small: 14px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
