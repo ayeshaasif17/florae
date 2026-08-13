@@ -135,7 +135,7 @@ export default function SignupPage() {
       }
 
       setSuccess(
-        "Account created successfully. Please check your email to verify your account."
+        "Account created successfully! You can now log in to your FLORÉA account."
       );
 
       setName("");
